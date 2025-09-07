@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Astro Surendra Hissaria</title>
+  <meta name="description" content="Trusted astrological guidance by Astro Surendra Hissaria — Vedic Astrology • Kundli • Matchmaking • Muhurat • Remedies."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #E65100; /* deep orange */
+      --bg2:#D84315; /* deeper orange */
+      --text:#FFFFFF; /* white */
+      --muted: rgba(255,255,255,.75);
+      --card: rgba(255,255,255,.08);
+      --ring: rgba(255,255,255,.35);
+      --accent: #FFD180; /* soft amber for accents */
+      --max: 1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      background: radial-gradient(1000px 600px at 20% 0%, var(--bg2), transparent 60%),
+                  radial-gradient(1000px 600px at 80% 0%, #FF6F00, transparent 60%),
+                  linear-gradient(180deg, var(--bg), #B23C00 100%);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      line-height:1.6;
+    }
+    a{color:var(--text); text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
+
+    /* NAV */
+    nav{
+      position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(8px);
+      background:linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,0));
+      border-bottom:1px solid rgba(255,255,255,.15);
+    }
+    .nav-wrap{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700}
+    .brand-logo{width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:var(--card); box-shadow:0 0 0 2px var(--ring) inset}
+    .brand h1{font-family:"Playfair Display", serif; font-size:1.25rem; letter-spacing:.4px; margin:0}
+    .nav-links{display:flex; gap:22px; align-items:center}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:999px; border:1px solid var(--ring); background:var(--card); font-weight:600; transition:transform .15s ease, background .2s ease}
+    .btn:hover{transform:translateY(-1px); background:rgba(255,255,255,.12)}
+    .btn.primary{background:var(--text); color:#B23C00; border-color:transparent}
+    .btn.primary:hover{filter:brightness(.95)}
+
+    /* HERO */
+    .hero{padding:80px 0 40px; position:relative; overflow:hidden}
+    .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:38px; align-items:center}
+    .eyebrow{font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+    h2.display{font-family:"Playfair Display", serif; font-size:clamp(2rem, 3.6vw + 1rem, 4rem); line-height:1.1; margin:.4em 0}
+    .sub{font-size:1.125rem; color:var(--muted); max-width:60ch}
+    .hero-cta{margin-top:24px; display:flex; flex-wrap:wrap; gap:12px}
+
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.14); border-radius:20px; padding:22px; box-shadow:0 8px 30px rgba(0,0,0,.18)}
+    .stat{display:flex; align-items:center; gap:14px}
+    .stat b{font-size:1.5rem}
+
+    /* OSCILLATING ORNAMENT */
+    .orbit{position:absolute; inset:auto -100px -160px -100px; height:420px; pointer-events:none}
+    .orbit svg{width:100%; height:100%; opacity:.45}
+
+    /* SECTIONS */
+    section{padding:70px 0}
+    .sec-title{font-family:"Playfair Display", serif; font-size:2rem; margin:0 0 14px}
+    .sec-sub{color:var(--muted); margin:0 0 28px}
+
+    /* SERVICES */
+    .services{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px}
+    .service{position:relative; overflow:hidden}
+    .service h3{margin:8px 0 6px; font-size:1.1rem}
+    .badge{font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); padding:6px 10px; border-radius:999px}
+
+    /* TESTIMONIALS */
+    .testis{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .quote{font-style:italic}
+    .person{display:flex; gap:10px; align-items:center; margin-top:12px; opacity:.9}
+
+    /* CONTACT */
+    .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+    .input, textarea{
+      width:100%; padding:12px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.22); background:rgba(0,0,0,.15); color:var(--text);
+      outline:none
+    }
+    .input::placeholder, textarea::placeholder{color:rgba(255,255,255,.6)}
+    textarea{min-height:120px; resize:vertical}
+
+    /* FOOTER */
+    footer{padding:30px 0 60px; color:var(--muted)}
+    .foot{display:flex; gap:20px; justify-content:space-between; align-items:center; flex-wrap:wrap}
+
+    /* RESPONSIVE */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .services{grid-template-columns:1fr 1fr}
+      .testis{grid-template-columns:1fr 1fr}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 640px){
+      .nav-links{display:none}
+      .services, .testis{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-wrap">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <!-- simple zodiac wheel icon -->
+          <svg viewBox="0 0 64 64" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="21" stroke="white" opacity=".85"/>
+            <circle cx="32" cy="32" r="10" stroke="white" opacity=".55"/>
+            <path d="M32 11v6M32 47v6M11 32h6M47 32h6M19 19l4 4M41 41l4 4M19 45l4-4M41 23l4-4" stroke="white" opacity=".85"/>
+          </svg>
+        </div>
+        <h1>Astro Surendra Hissaria</h1>
+      </div>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact" class="btn">Book Consultation</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Vedic wisdom • Practical guidance</div>
+        <h2 class="display">Clarity for your career, relationships, and the path ahead.</h2>
+        <p class="sub">Personalized, ethics‑first astrology sessions from Astro Surendra Hissaria. Kundli analysis, compatibility, and auspicious timing with clear, actionable remedies.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn primary">Schedule Now</a>
+          <a href="#services" class="btn">Explore Services</a>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <div class="stat"><b>12,000+</b> charts read • <b>20+ yrs</b> practice • <b>4.9★</b> client rating</div>
+        </div>
+      </div>
+      <div class="card" aria-label="Featured offerings">
+        <div class="badge">Featured</div>
+        <ul style="margin:14px 0 0 18px">
+          <li>Comprehensive Kundli (birth chart) reading</li>
+          <li>Relationship & matchmaking (Guna Milan)</li>
+          <li>Career, finance & business guidance</li>
+          <li>Prashna (horary) — quick question insights</li>
+          <li>Muhurat selection for key events</li>
+          <li>Gemstone & remedial guidance</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="orbit" aria-hidden="true">
+      <svg viewBox="0 0 1600 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="g" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".35"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="800" cy="210" rx="620" ry="160" fill="url(#g)"/>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <section id="services">
+      <div class="container">
+        <h3 class="sec-title">Services</h3>
+        <p class="sec-sub">Tailored sessions delivered online or in‑person. Clear reports and recordings available upon request.</p>
+        <div class="services">
+          <div class="card service">
+            <div class="badge">Kundli</div>
+            <h3>Birth Chart Reading</h3>
+            <p>Deep dive into your planetary placements, strengths, and timing cycles. Includes practical next steps.</p>
+          </div>
+          <div class="card service">
+            <div class="badge">Relationships</div>
+            <h3>Compatibility & Matchmaking</h3>
+            <p>Insight into relationship dynamics and long‑term harmony with Guna Milan and advanced techniques.</p>
+          </div>
+          <div class="card service">
+            <div class="badge">Career</div>
+            <h3>Career & Finance Guidance</h3>
+            <p>Navigate career choices, business moves, and financial decisions with planetary timing and remedies.</p>
+          </div>
+          <div class="card service">
+            <div class="badge">Prashna</div>
+            <h3>Question‑Based Insights</h3>
+            <p>Focused answers when birth details are unknown. Ideal for specific, time‑sensitive decisions.</p>
+          </div>
+          <div class="card service">
+            <div class="badge">Muhurat</div>
+            <h3>Auspicious Timing</h3>
+            <p>Choose the right moment for weddings, launches, travel, and ceremonies for the best outcomes.</p>
+          </div>
+          <div class="card service">
+            <div class="badge">Remedies</div>
+            <h3>Gemstones & Remedies</h3>
+            <p>Personalized mantras, donations, fasting, and gemstone guidance aligned to your chart.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h3 class="sec-title">About Surendra Hissaria</h3>
+        <p class="sec-sub">A lifelong student of Vedic astrology, delivering down‑to‑earth guidance grounded in tradition and compassion.</p>
+        <div class="card">
+          <p>Surendra has helped thousands gain clarity on life’s most important decisions. Sessions focus on understanding your unique blueprint and translating astrological insights into practical steps you can take immediately.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="container">
+        <h3 class="sec-title">Client Testimonials</h3>
+        <p class="sec-sub">Real words from people who found clarity and calm.</p>
+        <div class="testis">
+          <div class="card">
+            <div class="quote">“Extremely accurate timelines. I made a key career move with confidence.”</div>
+            <div class="person">— R.K., Mumbai</div>
+          </div>
+          <div class="card">
+            <div class="quote">“The remedies were simple and compassionate. We saw results within weeks.”</div>
+            <div class="person">— A.S., Jaipur</div>
+          </div>
+          <div class="card">
+            <div class="quote">“Clear, ethical, and practical. Best reading I’ve ever had.”</div>
+            <div class="person">— N.P., London</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h3 class="sec-title">Book a Consultation</h3>
+        <p class="sec-sub">Fill the form and you’ll receive a confirmation with available slots. Same‑week appointments often available.</p>
+        <div class="contact-grid">
+          <form class="card" action="mailto:booking@example.com" method="post" enctype="text/plain">
+            <label>
+              Full Name
+              <input class="input" type="text" name="name" required placeholder="Your name" />
+            </label>
+            <br />
+            <label>
+              Email
+              <input class="input" type="email" name="email" required placeholder="you@example.com" />
+            </label>
+            <br />
+            <label>
+              Birth Details (date, time, place)
+              <textarea name="birth" class="input" placeholder="DD/MM/YYYY, HH:MM, City/Country"></textarea>
+            </label>
+            <br />
+            <label>
+              Message
+              <textarea name="message" class="input" placeholder="What would you like to focus on?"></textarea>
+            </label>
+            <br />
+            <button class="btn primary" type="submit">Send Request</button>
+          </form>
+          <div class="card">
+            <h3>Contact</h3>
+            <p><strong>Email:</strong> booking@example.com<br>
+               <strong>Phone/WhatsApp:</strong> +91 00000 00000<br>
+               <strong>Hours:</strong> Mon–Sat, 10:00–18:00 IST
+            </p>
+            <p class="sec-sub">Sessions available in English and Hindi. Video or in‑person by appointment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div>© <span id="year"></span> Astro Surendra Hissaria. All rights reserved.</div>
+      <div>Ethics‑first astrology • Confidential sessions</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
